@@ -53,7 +53,12 @@ mcp = FastMCP("calculator")
 
 @mcp.tool()
 async def calculate(expression: str) -> str:
-    """Calculates/evaluates the given expression."""
+    """Evaluate an expression using arithmetic and Python math names.
+
+    Supports +, -, *, /, //, %, **, unary -, parentheses, and ^, ×, ÷ aliases.
+    Use bare math functions and constants, such as sin(pi/2), sqrt(16), or log(e).
+    Names outside Python's math module, including min and Rational, are not supported.
+    """
     return evaluate(expression)
 
 def main():
