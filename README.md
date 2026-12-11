@@ -7,6 +7,25 @@ A Model Context Protocol server for calculating. This server enables LLMs to use
 - `calculate` - Calculates/evaluates the given expression.
   - `expression` (string, required): Expression to be calculated
 
+### Expression syntax
+
+Expressions support arithmetic operators `+`, `-`, `*`, `/`, `//` (floor division),
+`%` (modulus), `**` (power), unary `-`, and parentheses. `^`, `×`, and `÷` are also
+accepted as aliases for `**`, `*`, and `/`, respectively.
+
+Python `math` functions and constants are available by their bare names. For example:
+
+```text
+sin(pi/2)
+sqrt(16) + pow(2, 5)
+cos(0)
+log(e)
+```
+
+Names outside the Python `math` module are not supported. For example, `min(...)`,
+`Rational(...)`, and other Python built-ins or SymPy names are not available. Use
+arithmetic expressions instead, such as `7/3 - 1/3`.
+
 ## Installation
 
 ### Using uv (recommended)
