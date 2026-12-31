@@ -41,7 +41,14 @@ def evaluate(expression: str) -> str:
         elif isinstance(node, ast.Call):
             func = eval_expr(node.func)
             args = [eval_expr(arg) for arg in node.args]
-            return func(*args)
+            kwargs = {}
+            for keyword in node.keywords:
+                if keyword.arg is None:
+                    raise ValueError("Keyword argument unpacking is not supported")
+                if keyword.arg in kwargs:
+                    raise ValueError(f"Duplicate keyword argument: {keyword.arg}")
+                kwargs[keyword.arg] = eval_expr(keyword.value)
+            return func(*args, **kwargs)
         raise ValueError(f"Unsupported operation: {ast.dump(node)}")
 
     expression = expression.replace('^', '**').replace('×', '*').replace('÷', '/')

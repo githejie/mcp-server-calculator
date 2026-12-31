@@ -95,5 +95,40 @@ class TestCalculator(unittest.TestCase):
         self.assertAlmostEqual(float(evaluate("pi")), math.pi, places=7)
         self.assertAlmostEqual(float(evaluate("e")), math.e, places=7)
 
+    def test_isclose_keyword_arguments(self):
+        self.assertEqual(evaluate("isclose(100.00005, 100.0, rel_tol=1e-6)"), "True")
+        self.assertEqual(evaluate("isclose(0, 0.05, abs_tol=0.1)"), "True")
+        self.assertEqual(evaluate("isclose(1, 1.0000000001, rel_tol=0)"), "False")
+        self.assertEqual(evaluate("isclose(1.0, 1.0)"), "True")
+        self.assertEqual(
+            evaluate("isclose(0, 0.05, rel_tol=0, abs_tol=0.1)"),
+            "True",
+        )
+
+    def test_positional_and_keyword_function_arguments(self):
+        self.assertEqual(evaluate("isclose(0, 0.05, abs_tol=0.1)"), "True")
+        self.assertEqual(evaluate("pow(2, 5)"), "32.0")
+
+    def test_keyword_values_are_evaluated(self):
+        self.assertEqual(evaluate("isclose(0, 0.05, abs_tol=1 / 10)"), "True")
+
+    def test_invalid_keyword_argument(self):
+        with self.assertRaisesRegex(TypeError, "tolerance"):
+            evaluate("isclose(1, 1, tolerance=0)")
+
+    def test_keyword_unpacking_is_unsupported(self):
+        with self.assertRaisesRegex(ValueError, "Keyword argument unpacking"):
+            evaluate("isclose(1, 1, **{})")
+
+    def test_duplicate_keyword_arguments(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate keyword argument: rel_tol"):
+            evaluate("isclose(1, 1, rel_tol=1e-6, rel_tol=1e-8)")
+
+    def test_unsafe_expressions_remain_unsupported(self):
+        with self.assertRaises(ValueError):
+            evaluate("__import__('os')")
+        with self.assertRaises(ValueError):
+            evaluate("pi.__class__")
+
 if __name__ == '__main__':
     unittest.main()

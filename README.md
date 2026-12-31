@@ -20,11 +20,13 @@ sin(pi/2)
 sqrt(16) + pow(2, 5)
 cos(0)
 log(e)
+isclose(0, 0.05, rel_tol=0, abs_tol=0.1)
 ```
 
 Names outside the Python `math` module are not supported. For example, `min(...)`,
 `Rational(...)`, and other Python built-ins or SymPy names are not available. Use
 arithmetic expressions instead, such as `7/3 - 1/3`.
+Function keyword arguments are supported; keyword argument unpacking (`**kwargs`) is not.
 
 ## Installation
 
